@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kahuna // BigKahuna</title>
+<meta name="description" content="Web3 Content Creator, Intern, Social Media Lead and Community Moderator.">
+<meta property="og:title" content="Kahuna - Intern, Content Creator, Community Manager">
+<meta property="og:description" content="Web3 Content Creator, Intern, Social Media Lead and Community Moderator.">
+<meta name="keywords" content="Web3, Intern, Social Media Lead, Nft, Defi">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #fff0f5;
+    --bg2: #ffe4ef;
+    --bg3: #ffd6e7;
+    --purple: #d946a8;
+    --purple-light: #ec4899;
+    --border: rgba(217,70,168,0.25);
+    --text: #4a1030;
+    --text-dim: #8b3a5a;
+    --white: #2d0a1e;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    overflow-x: hidden;
+  }
+
+  #stars {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .nav-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255,220,235,0.85);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-badge .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 6px #22c55e;
+    animation: pulse-dot 2s infinite;
+  }
+
+  @keyframes pulse-dot {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    padding: 0.5rem;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px; height: 2px;
+    background: var(--text);
+    border-radius: 2px;
+  }
+
+  .nav-drawer {
+    position: fixed;
+    top: 0; right: -100%;
+    width: min(280px, 80vw);
+    height: 100vh;
+    background: rgba(255,235,245,0.97);
+    backdrop-filter: blur(20px);
+    border-left: 1px solid var(--border);
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    padding: 5rem 2rem 2rem;
+    gap: 2rem;
+    transition: right 0.35s cubic-bezier(.4,0,.2,1);
+  }
+  .nav-drawer.open { right: 0; }
+  .nav-drawer a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-drawer a:hover { color: var(--purple-light); }
+  .drawer-close {
+    position: absolute;
+    top: 1.25rem; right: 1.5rem;
+    background: none; border: none;
+    color: var(--text); font-size: 1.5rem;
+    cursor: pointer; line-height: 1;
+  }
+  .overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(180,60,100,0.3);
+    z-index: 150;
+  }
+  .overlay.show { display: block; }
+
+  section { position: relative; z-index: 1; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 6rem 1.5rem 3rem;
+  }
+
+  .hero-name {
+    font-size: clamp(3.5rem, 15vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    animation: fadeUp 0.8s ease both;
+    animation-delay: 0.1s;
+  }
+
+  .hero-handle {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(0.85rem, 3vw, 1.1rem);
+    color: var(--purple-light);
+    margin-top: 0.5rem;
+    animation: fadeUp 0.8s ease both;
+    animation-delay: 0.25s;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+    animation-delay: 0.4s;
+  }
+
+  .tag {
+    border: 1px solid rgba(139,92,246,0.4);
+    border-radius: 6px;
+    padding: 0.35rem 0.85rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    background: rgba(139,92,246,0.06);
+  }
+
+  .hero-bio {
+    max-width: 520px;
+    margin: 1.75rem auto 0;
+    font-size: clamp(0.9rem, 2.5vw, 1rem);
+    line-height: 1.75;
+    color: var(--text-dim);
+    animation: fadeUp 0.8s ease both;
+    animation-delay: 0.55s;
+  }
+
+  .hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+    animation: fadeUp 0.8s ease both;
+    animation-delay: 0.7s;
+  }
+
+  .btn-primary {
+    background: var(--purple);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.85rem 1.75rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 0 20px rgba(217,70,168,0.35);
+  }
+  .btn-primary:hover {
+    background: var(--purple-light);
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(217,70,168,0.55);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 10px;
+    padding: 0.85rem 1.75rem;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.15s, color 0.2s;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover {
+    border-color: var(--purple-light);
+    color: var(--purple-light);
+    transform: translateY(-2px);
+  }
+
+  .scroll-hint {
+    margin-top: 3rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--purple-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    letter-spacing: 0.1em;
+    animation: fadeUp 0.8s ease both 1s, float 2.5s ease-in-out 1.5s infinite;
+  }
+  .scroll-hint .bar {
+    width: 1px; height: 32px;
+    background: linear-gradient(to bottom, var(--purple-light), transparent);
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* SECTION HEADER */
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--purple-light);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-size: clamp(1.9rem, 6vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: var(--white);
+  }
+  .section-title span { color: var(--purple-light); }
+
+  .section-rule {
+    width: 48px; height: 3px;
+    background: linear-gradient(to right, var(--purple), transparent);
+    border-radius: 2px;
+    margin-top: 0.75rem;
+  }
+
+  /* SKILLS */
+  #skills { padding: 5rem 1.5rem; }
+
+  .skills-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .skill-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.25s, box-shadow 0.25s;
+  }
+  .skill-card.visible { opacity: 1; transform: translateY(0); }
+  .skill-card:hover {
+    border-color: var(--purple);
+    box-shadow: 0 0 24px rgba(217,70,168,0.15);
+  }
+
+  .skill-icon {
+    width: 48px; height: 48px;
+    background: var(--bg3);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .skill-card h3 { font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+  .skill-card p { font-size: 0.88rem; line-height: 1.65; color: var(--text-dim); }
+
+  /* ABOUT */
+  #about {
+    padding: 5rem 1.5rem;
+    background: linear-gradient(180deg, transparent 0%, rgba(217,70,168,0.06) 50%, transparent 100%);
+  }
+
+  .about-body { margin-top: 2rem; }
+  .about-body p { font-size: 0.95rem; line-height: 1.85; color: var(--text-dim); margin-bottom: 1rem; }
+  .about-body p:last-child { margin-bottom: 0; }
+  .about-body strong { color: var(--white); }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .stat-box {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem 1rem;
+    text-align: center;
+  }
+  .stat-box .num { font-size: 1.75rem; font-weight: 800; color: var(--purple-light); line-height: 1; }
+  .stat-box .label { font-size: 0.75rem; color: var(--text-dim); margin-top: 0.3rem; font-family: 'Space Mono', monospace; letter-spacing: 0.05em; }
+
+  /* PROJECTS */
+  #projects { padding: 5rem 1.5rem; }
+
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.25s;
+  }
+  .project-card.visible { opacity: 1; transform: translateX(0); }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--purple);
+    border-radius: 3px 0 0 3px;
+  }
+  .project-card:hover { border-color: var(--purple); }
+  .project-card .proj-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--purple-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .project-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+  .project-card p { font-size: 0.87rem; line-height: 1.65; color: var(--text-dim); }
+
+  .proj-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.85rem;
+  }
+  .chip {
+    background: rgba(217,70,168,0.1);
+    border: 1px solid rgba(217,70,168,0.25);
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.68rem;
+    color: var(--purple-light);
+    font-family: 'Space Mono', monospace;
+  }
+
+  /* CONTACT */
+  #contact { padding: 5rem 1.5rem 6rem; }
+
+  .contact-card {
+    margin-top: 2rem;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .contact-card p { font-size: 0.95rem; line-height: 1.7; color: var(--text-dim); margin-bottom: 1.5rem; }
+
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .contact-link:hover {
+    border-color: var(--purple);
+    color: var(--purple-light);
+    transform: translateX(4px);
+  }
+  .contact-link .icon { font-size: 1.1rem; width: 24px; text-align: center; }
+
+  /* FOOTER */
+  footer {
+    position: relative; z-index: 1;
+    padding: 1.5rem;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-dim);
+  }
+  footer span { color: var(--purple-light); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb-1 { width: 300px; height: 300px; background: rgba(217,70,168,0.1); top: -80px; right: -80px; }
+  .orb-2 { width: 250px; height: 250px; background: rgba(236,72,153,0.1); bottom: 20%; left: -60px; }
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<nav>
+  <div class="nav-badge">
+    <span class="dot"></span>
+    Ready to work with you.
+  </div>
+  <div class="hamburger" id="menuBtn">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="overlay" id="overlay"></div>
+<div class="nav-drawer" id="drawer">
+  <button class="drawer-close" id="closeDrawer">✕</button>
+  <a href="#hero">Home</a>
+  <a href="#skills">Skills</a>
+  <a href="#about">About</a>
+  <a href="#projects">Work</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <h1 class="hero-name">Kahuna</h1>
+  <div class="hero-handle">// @bigkaahunaa</div>
+
+  <div class="hero-tags">
+    <span class="tag">Social Media Lead</span>
+    <span class="tag">Head Intern</span>
+    <span class="tag">Content Creator</span>
+  </div>
+
+  <p class="hero-bio">
+    Web3 intern, content creator/writer, and community manager focused on building active, meaningful online spaces. I help projects strengthen user engagement through thoughtful content, consistent community support, and clear communication that makes Web3 easier to understand and participate in.
+  </p>
+
+  <div class="hero-ctas">
+    <button class="btn-primary" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View My Work</button>
+    <button class="btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Me</button>
+  </div>
+  <div style="display:flex;justify-content:center;margin-top:0.75rem;">
+    <a href="#" class="btn-outline" style="font-size:0.85rem;padding:0.7rem 1.5rem;">Download CV</a>
+  </div>
+
+  <div class="scroll-hint">
+    <span>scroll</span>
+    <div class="bar"></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// 02 — what i do</div>
+  <h2 class="section-title">Core <span>Skills</span></h2>
+  <div class="section-rule"></div>
+
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🏛️</div>
+      <h3>Community Management</h3>
+      <p>Experienced in managing online communities, driving engagement, moderating discussions, and building strong, active user relationships.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🛡️</div>
+      <h3>Discord Moderation</h3>
+      <p>Responsible for enforcing server rules, managing user behavior, and maintaining a safe and active community.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">✍️</div>
+      <h3>Content Writing</h3>
+      <p>Adept at writing Web3 content, simplifying blockchain concepts, and crafting clear narratives that help projects attract, educate, and grow their communities.</p>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⛓️</div>
+      <h3>Web3 Knowledge</h3>
+      <p>Knowledgeable in blockchain fundamentals, decentralized ecosystems, and crypto community dynamics.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">// 01 — who i am</div>
+  <h2 class="section-title">About <span>Me</span></h2>
+  <div class="section-rule"></div>
+
+  <div class="about-body">
+    <p>I work across Web3 as an intern, content creator/writer, community manager, and a moderator with a focus on building and sustaining engaged digital communities. I currently work as <strong>The Head Intern at The Switch Labs</strong>, where I support community and content efforts, helping improve engagement, communication, and overall ecosystem activity. My experience includes community coordination, moderating discussions, and creating content that simplifies complex blockchain and crypto concepts into clear, relatable narratives.</p>
+    <p>I've also contributed content for Web3 projects such as <strong>Game7</strong>, <strong>Allora (decentralized AI)</strong>, and <strong>Monad Ecosystem</strong>, focusing on storytelling that makes technical ideas more accessible and engaging for wider audiences. My work blends content creation and community strategy to help Web3 projects attract the right users, sustain engagement, and build informed, active communities.</p>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="num">3</div>
+      <div class="label">Years in Web3</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">6</div>
+      <div class="label">Projects Served</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">30K+</div>
+      <div class="label">Members Managed</div>
+    </div>
+    <div class="stat-box">
+      <div class="num">100%</div>
+      <div class="label">Commitment</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">// 03 — portfolio</div>
+  <h2 class="section-title">My <span>Work</span></h2>
+  <div class="section-rule"></div>
+
+  <div class="projects-list">
+    <div class="project-card">
+      <div class="proj-label">Community Moderator</div>
+      <h3>Unfade Women</h3>
+      <p>Moderated daily community discussions, enforced guidelines, and ensured a safe, respectful, and inclusive environment for all members. I supported users by answering questions, guiding conversations, and helping maintain active engagement across channels. My role contributed to a more organized community structure and improved overall participation and interaction.</p>
+      <div class="proj-chips">
+        <span class="chip">Discord</span>
+        <span class="chip">Community</span>
+        <span class="chip">Moderation</span>
+      </div>
+    </div>
+
+    <div class="project-card" style="transition-delay:0.1s">
+      <div class="proj-label">Content Creator</div>
+      <h3>Kronicles</h3>
+      <p>Created and published gaming-focused content for Kronicles, translating Web3 gaming updates and concepts into clear, engaging narratives for the community. I worked on posts that highlighted game developments, player opportunities, and gaming culture within a project. My role focused on improving awareness, simplifying complex ideas for gamers and Web3 users, and driving consistent engagement across the community.</p>
+      <div class="proj-chips">
+        <span class="chip">Twitter</span>
+        <span class="chip">Web3 Gaming</span>
+        <span class="chip">Creator</span>
+        <span class="chip">Writer</span>
+      </div>
+    </div>
+
+    <div class="project-card" style="transition-delay:0.2s">
+      <div class="proj-label">Head Intern</div>
+      <h3>The Switch Labs</h3>
+      <p>Currently serving as Head Intern at The Switch Labs, supporting coordination across interns and assisting with community and content operations. I help streamline tasks, maintain workflow efficiency, and ensure clear communication between team members and supervisors. My role also involves contributing to content and community initiatives, helping improve engagement, organization, and overall execution within the ecosystem.</p>
+      <div class="proj-chips">
+        <span class="chip">Intern</span>
+        <span class="chip">Social Media Lead</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">// 04 — let's connect</div>
+  <h2 class="section-title">Get In <span>Touch</span></h2>
+  <div class="section-rule"></div>
+
+  <div class="contact-card">
+    <p>If you're building in Web3 and need support with community management, content creation, or engagement strategy, I'm open to collaborations and opportunities. Let's build something impactful together.</p>
+    <button class="btn-primary" style="width:100%;">Send a Message</button>
+
+    <div class="contact-links">
+      <a href="https://x.com/bigkaahunaa?s=20" class="contact-link" target="_blank">
+        <span class="icon">𝕏</span> @bigkaahunaa on X / Twitter
+      </a>
+      <a href="#" class="contact-link">
+        <span class="icon">💬</span> Discord — @bigkaahunaa
+      </a>
+      <a href="mailto:Kahuna307@gmail.com" class="contact-link">
+        <span class="icon">✉️</span> Kahuna307@gmail.com
+      </a>
+      <a href="#" class="contact-link">
+        <span class="icon">📱</span> @bigkaahunaa
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Kahuna.xyz</span> — Built With Purpose · © 2026
+</footer>
+
+<script>
+// STARS
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+
+function initStars() {
+  stars = [];
+  const count = Math.floor((canvas.width * canvas.height) / 6000);
+  for (let i = 0; i < count; i++) {
+    stars.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.2 + 0.2,
+      a: Math.random(),
+      speed: Math.random() * 0.004 + 0.001,
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+}
+
+function drawStars(t) {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  stars.forEach(s => {
+    const alpha = s.a * (0.4 + 0.6 * Math.sin(s.phase + t * s.speed));
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,150,200,${alpha})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+
+resize(); initStars();
+window.addEventListener('resize', () => { resize(); initStars(); });
+requestAnimationFrame(drawStars);
+
+// NAV DRAWER
+const menuBtn = document.getElementById('menuBtn');
+const drawer = document.getElementById('drawer');
+const overlay = document.getElementById('overlay');
+const closeDrawer = document.getElementById('closeDrawer');
+
+function openDrawer() { drawer.classList.add('open'); overlay.classList.add('show'); }
+function closeDrawerFn() { drawer.classList.remove('open'); overlay.classList.remove('show'); }
+
+menuBtn.addEventListener('click', openDrawer);
+closeDrawer.addEventListener('click', closeDrawerFn);
+overlay.addEventListener('click', closeDrawerFn);
+drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawerFn));
+
+// SCROLL REVEAL
+const revealEls = document.querySelectorAll('.skill-card, .project-card');
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+} else {
+  // Fallback: just show everything
+  revealEls.forEach(el => el.classList.add('visible'));
+}
+
+// Safety net: if cards still hidden after 1.5s, force show them
+setTimeout(() => {
+  revealEls.forEach(el => el.classList.add('visible'));
+}, 1500);
+</script>
+</body>
+</html>
